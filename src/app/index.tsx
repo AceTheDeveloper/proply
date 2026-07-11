@@ -12,18 +12,28 @@ import {
 export default function Index() {
   const { isLoaded, isSignedIn, signOut } = useAuth();
 
-  if (!isLoaded)
-    return (
-      <View className="flex-1 items-center justify-center ">
-        <ActivityIndicator className="text-brand-primary" size={"large"} />
-      </View>
-    );
-
   useEffect(() => {
     if (isLoaded && !isSignedIn) {
       router.replace("/(auth)/Signin");
     }
   }, [isLoaded, isSignedIn]);
+
+  if (!isLoaded) {
+    return (
+      <View className="flex-1 items-center justify-center">
+        <ActivityIndicator className="text-brand-primary" size="large" />
+      </View>
+    );
+  }
+
+  if (!isSignedIn) {
+    // avoid flashing the signed-in UI while the redirect effect runs
+    return (
+      <View className="flex-1 items-center justify-center">
+        <ActivityIndicator className="text-brand-primary" size="large" />
+      </View>
+    );
+  }
 
   return (
     <View style={styles.container}>
