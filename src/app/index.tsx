@@ -1,9 +1,16 @@
 import { useAuth } from "@clerk/clerk-expo";
 import { router } from "expo-router";
-import { ActivityIndicator, StyleSheet, Text, View } from "react-native";
+import { useEffect } from "react";
+import {
+  ActivityIndicator,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
 export default function Index() {
-  const { isLoaded, isSignedIn } = useAuth();
+  const { isLoaded, isSignedIn, signOut } = useAuth();
 
   if (!isLoaded)
     return (
@@ -12,11 +19,17 @@ export default function Index() {
       </View>
     );
 
-  if (!isSignedIn) router.replace("/(auth)/Signin");
+  useEffect(() => {
+    if (isLoaded && !isSignedIn) {
+      router.replace("/(auth)/Signin");
+    }
+  }, [isLoaded, isSignedIn]);
 
   return (
     <View style={styles.container}>
-      <Text>Hello Arwin</Text>
+      <TouchableOpacity onPress={() => signOut()}>
+        <Text>Sign me out</Text>
+      </TouchableOpacity>
     </View>
   );
 }
