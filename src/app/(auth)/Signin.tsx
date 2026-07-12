@@ -29,6 +29,7 @@ export default function Signin() {
 
   async function onSubmit(data: SignInPayload) {
     setIsLoading(true);
+    setError(null);
     try {
       const result = await signIn?.create({
         identifier: data.email,
@@ -48,6 +49,10 @@ export default function Signin() {
     } finally {
       setIsLoading(false);
     }
+  }
+
+  if (!isLoaded) {
+    return null;
   }
 
   return (
@@ -74,7 +79,7 @@ export default function Signin() {
                   value={value}
                   onChangeText={onChange}
                   placeholder="example@gmail.com"
-                  className={`placeholder:text-brand-muted bg-input px-5 py-4 rounded-xl font-sans ${errors.email ? "border border-brand-error" : ""}`}
+                  className={`placeholder:text-brand-muted bg-input px-5 py-4 rounded-xl font-sans ${errors.email || error ? "border border-brand-error" : ""}`}
                   keyboardType="email-address"
                   autoCapitalize="none"
                 />
@@ -99,7 +104,7 @@ export default function Signin() {
                   value={value}
                   onChangeText={onChange}
                   placeholder="••••••••••••••"
-                  className={`placeholder:text-brand-muted bg-input px-5 py-4 rounded-xl font-sans ${errors.password ? "border border-brand-error" : ""}`}
+                  className={`placeholder:text-brand-muted bg-input text-black px-5 py-4 rounded-xl font-sans ${errors.password || error ? "border border-brand-error" : ""}`}
                   secureTextEntry
                 />
               )}
@@ -108,6 +113,12 @@ export default function Signin() {
             {errors.password && (
               <Text className="font-sans uppercase text-brand-error">
                 {errors.password?.message}
+              </Text>
+            )}
+
+            {error && (
+              <Text className="font-sans uppercase text-brand-error">
+                {error}
               </Text>
             )}
           </View>
