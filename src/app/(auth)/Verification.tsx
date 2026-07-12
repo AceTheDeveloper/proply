@@ -1,5 +1,5 @@
 import { Input } from "@/components/ui/input";
-import { isClerkAPIResponseError, useSignUp } from "@clerk/clerk-expo";
+import { isClerkAPIResponseError, useSignUp, useUser } from "@clerk/clerk-expo";
 import { router, useLocalSearchParams } from "expo-router";
 import { ArrowLeft } from "lucide-react-native";
 import { useEffect, useRef, useState } from "react";
@@ -17,9 +17,13 @@ const CODE_LENGTH = 6;
 
 export default function Verification() {
   const { isLoaded, setActive, signUp } = useSignUp();
+  const { user } = useUser();
   const [loading, isLoading] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
-  const { email } = useLocalSearchParams<{ email: string }>();
+  const { email, name } = useLocalSearchParams<{
+    email: string;
+    name: string;
+  }>();
   const [digits, setDigits] = useState<string[]>(Array(CODE_LENGTH).fill(""));
   const inputRefs = useRef<(TextInput | null)[]>([]);
 
@@ -68,6 +72,13 @@ export default function Verification() {
       const result = await signUp!.attemptEmailAddressVerification({ code });
       if (result.status === "complete") {
         await setActive!({ session: result.createdSessionId });
+
+        await user?.update({
+          unsafeMetadata: {
+            isOnboarded: false,
+            name: name,
+          },
+        });
       }
     } catch (err) {
       if (isClerkAPIResponseError(err)) {

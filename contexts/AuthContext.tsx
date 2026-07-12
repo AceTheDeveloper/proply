@@ -1,4 +1,4 @@
-import { useAuth } from "@clerk/clerk-expo";
+import { useAuth, useUser } from "@clerk/clerk-expo";
 import { useRouter, useSegments } from "expo-router";
 import React, { createContext, useContext, useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
@@ -16,19 +16,28 @@ export default function AuthProvider({
   children: React.ReactNode;
 }) {
   const { isSignedIn, isLoaded } = useAuth();
+  const { user } = useUser();
   const router = useRouter();
   const segments = useSegments();
 
   useEffect(() => {
     if (!isLoaded) return;
 
-    console.log(segments);
+    // console.log(segments);
     const inAuthGroup = segments[0] === "(auth)";
+
+    if (isSignedIn && !user?.unsafeMetadata.isOnboarded) {
+      router.replace("/onboarding");
+      return;
+    }
 
     if (!isSignedIn && !inAuthGroup) {
       router.replace("/(auth)/Signin");
-    } else if (isSignedIn && inAuthGroup) {
+      return;
+    }
+    if (isSignedIn && inAuthGroup) {
       router.replace("/dashboard/(user)");
+      return;
     }
   }, [isLoaded, isSignedIn, segments]);
 

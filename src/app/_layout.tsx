@@ -32,7 +32,7 @@ export default function RootLayout() {
           <Stack.Screen name="index" />
           <Stack.Screen name="(auth)/Signin" />
           <Stack.Screen name="(auth)/Signup" />
-          <Stack.Screen name="dashboard/" />
+          <Stack.Screen name="onboarding/index" />
           <Stack.Screen name="dashboard/(user)" />
         </Stack>
         <PortalHost />

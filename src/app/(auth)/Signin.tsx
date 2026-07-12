@@ -139,7 +139,7 @@ export default function Signin() {
             onPress={handleSubmit(onSubmit)}
           >
             {isLoading ? (
-              <ActivityIndicator size={"large"} />
+              <ActivityIndicator size={25} />
             ) : (
               <Text className="text-white text-base font-semibold font-sans text-center">
                 Sign In
