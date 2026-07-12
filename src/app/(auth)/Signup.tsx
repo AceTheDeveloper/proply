@@ -146,7 +146,7 @@ export default function SignUp() {
     handleSubmit,
   } = useForm<SignUpPayload>();
 
-  const { isLoaded, setActive, signUp } = useSignUp();
+  const { isLoaded, signUp } = useSignUp();
 
   async function onSubmit(data: SignUpPayload) {
     if (!accepted) {
@@ -167,7 +167,7 @@ export default function SignUp() {
       // Navigate to verification screens
       router.push({
         pathname: "/(auth)/Verification",
-        params: { email: data.email },
+        params: { email: data.email, name: data.name },
       });
     } catch (err) {
       if (isClerkAPIResponseError(err)) {
