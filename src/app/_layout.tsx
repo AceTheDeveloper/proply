@@ -1,3 +1,4 @@
+import AuthProvider from "@/contexts/AuthContext";
 import { ClerkProvider } from "@clerk/clerk-expo";
 import { tokenCache } from "@clerk/clerk-expo/token-cache";
 import {
@@ -26,12 +27,16 @@ export default function RootLayout() {
 
   return (
     <ClerkProvider publishableKey={publishedKey} tokenCache={tokenCache}>
-      <Stack screenOptions={{ headerShown: false, animation: "fade" }}>
-        <Stack.Screen name="index" />
-        <Stack.Screen name="(auth)/Signin" />
-        <Stack.Screen name="(auth)/Signup" />
-      </Stack>
-      <PortalHost />
+      <AuthProvider>
+        <Stack screenOptions={{ headerShown: false, animation: "fade" }}>
+          <Stack.Screen name="index" />
+          <Stack.Screen name="(auth)/Signin" />
+          <Stack.Screen name="(auth)/Signup" />
+          <Stack.Screen name="dashboard/" />
+          <Stack.Screen name="dashboard/(user)" />
+        </Stack>
+        <PortalHost />
+      </AuthProvider>
     </ClerkProvider>
   );
 }
