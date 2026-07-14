@@ -1,5 +1,5 @@
 import { useAuth, useUser } from "@clerk/clerk-expo";
-import { useRouter, useSegments } from "expo-router";
+import { usePathname, useRouter, useSegments } from "expo-router";
 import React, { createContext, useContext, useEffect } from "react";
 import { ActivityIndicator, View } from "react-native";
 
@@ -15,6 +15,10 @@ export default function AuthProvider({
 }: {
   children: React.ReactNode;
 }) {
+  const path = usePathname();
+
+  console.log(path);
+
   const { isSignedIn, isLoaded } = useAuth();
   const { user } = useUser();
   const router = useRouter();
@@ -25,8 +29,9 @@ export default function AuthProvider({
 
     // console.log(segments);
     const inAuthGroup = segments[0] === "(auth)";
+    const inOnboarding = segments[0] === "onboarding";
 
-    if (isSignedIn && !user?.unsafeMetadata.isOnboarded) {
+    if (isSignedIn && !user?.unsafeMetadata.isOnboarded && !inOnboarding) {
       router.replace("/onboarding");
       return;
     }
@@ -35,11 +40,16 @@ export default function AuthProvider({
       router.replace("/(auth)/Signin");
       return;
     }
-    if (isSignedIn && inAuthGroup) {
+    if (isSignedIn && user?.unsafeMetadata?.isOnboarded && inAuthGroup) {
       router.replace("/dashboard/(user)");
       return;
+    } else {
+      console.log("Why am I here?");
+      return;
     }
-  }, [isLoaded, isSignedIn, segments]);
+
+    console.log("Hello");
+  }, [isLoaded, isSignedIn, segments, user?.unsafeMetadata?.isOnboarded]);
 
   if (!isLoaded) {
     return (

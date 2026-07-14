@@ -1,5 +1,5 @@
 import { isClerkAPIResponseError, useSignIn } from "@clerk/clerk-expo";
-import { Link, router } from "expo-router";
+import { Link } from "expo-router";
 import { useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import {
@@ -38,7 +38,6 @@ export default function Signin() {
 
       if (result?.status === "complete") {
         await setActive!({ session: result.createdSessionId });
-        router.replace("/");
       }
     } catch (err) {
       if (isClerkAPIResponseError(err)) {

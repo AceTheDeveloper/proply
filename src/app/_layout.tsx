@@ -25,6 +25,7 @@ export default function RootLayout() {
     return <View className="flex-1 bg-brand-primary"></View>;
   }
 
+  console.log("Helloo");
   return (
     <ClerkProvider publishableKey={publishedKey} tokenCache={tokenCache}>
       <AuthProvider>
